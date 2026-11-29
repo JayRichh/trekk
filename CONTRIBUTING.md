@@ -19,7 +19,7 @@ npm ci
 npm run dev        # http://localhost:5173
 ```
 
-Pages that load trail data need the variables listed in [environment-variables.md](environment-variables.md), set in a `.env.local` file that you never commit. The .NET backend in `Backend/` is optional for front-end work (`run-trekk.bat` starts both).
+Pages that load trail data need the variables listed in [environment-variables.md](environment-variables.md), plus `VITE_MAPBOX_TOKEN` for the map (used in the code but not yet in that file), set in a `.env.local` file that you never commit (it is already in `.gitignore`). The .NET backend in `Backend/` is optional for front-end work (`run-trekk.bat` starts both).
 
 ## Before you open a pull request
 
