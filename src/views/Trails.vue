@@ -53,7 +53,6 @@
             :group-by="groupBy"
             @update:filters="updateFilters"
             @update:search-query="updateSearchQuery"
-            @update:max-results="updateMaxResults"
             @update:view-mode="viewMode = $event"
             @update:group-by="groupBy = $event"
             @reset-filters="resetFilters"
@@ -272,7 +271,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, reactive, watch } from 'vue';
 import { useRouter } from 'vue-router';
-import type { Trail, Region, TrailStatistics } from '@/types/trail';
+import type { Trail } from '@/types/trail';
 import LoadingSpinner from '@/components/shared/LoadingSpinner.vue';
 import { useTrailData } from '@/composables/useTrailData';
 import { useInfiniteScroll } from '@/composables/useInfiniteScroll';
@@ -306,9 +305,8 @@ const selectedTrailId = ref<string | null>(null);
 
 const { 
   trails, regions, statistics,
-  loading: dataLoading, error,
-  isFetchingMore, totalTrailCount,
-  currentPage, itemsPerPage, hasMoreTrails,
+  isFetchingMore,
+  itemsPerPage, hasMoreTrails,
   fetchTrails, fetchRegions, fetchStatistics,
   loadMoreTrails
 } = useTrailData();
@@ -439,7 +437,7 @@ async function initTrails() {
     await new Promise(resolve => setTimeout(resolve, 100));
     updateLoadingProgress(LOADING_STEPS.FETCH_METADATA.progress, LOADING_STEPS.FETCH_METADATA.text);
     
-    const [regionsData, statsData] = await Promise.all([fetchRegions(), fetchStatistics()]);
+    await Promise.all([fetchRegions(), fetchStatistics()]);
     
     updateLoadingProgress(LOADING_STEPS.FETCH_TRAILS.progress, LOADING_STEPS.FETCH_TRAILS.text);
     
@@ -478,10 +476,6 @@ function updateFilters(newFilters: typeof filters) {
 
 function updateSearchQuery(query: string) { 
   searchQuery.value = query; 
-}
-
-function updateMaxResults(value: string | number) { 
-  // Not used in this version
 }
 
 function resetFilters() { 
