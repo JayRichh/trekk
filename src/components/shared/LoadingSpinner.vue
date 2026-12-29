@@ -4,12 +4,20 @@
     enter-active-class="fade-enter-active"
     leave-active-class="fade-leave-active"
   >
-    <div v-if="loading" class="loading-overlay">
+    <div v-if="loading" class="loading-overlay" role="status" aria-live="polite">
       <div class="loading-container">
-        <img src="/loadingtree.gif" alt="Loading" class="w-20 h-20 object-contain" />
+        <img src="/loadingtree.gif" alt="" aria-hidden="true" class="w-20 h-20 object-contain" />
+        <span v-if="!showProgress" class="sr-only">{{ progressText }}</span>
         <div v-if="showProgress" class="progress-container mt-3">
           <div class="progress-text mb-1 text-sm text-center">{{ progressText }}</div>
-          <div class="progress-bar-bg">
+          <div
+            class="progress-bar-bg"
+            role="progressbar"
+            aria-label="Loading progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            :aria-valuenow="Math.round(progress)"
+          >
             <div class="progress-bar-fill" :style="{ width: `${progress}%` }"></div>
           </div>
         </div>
